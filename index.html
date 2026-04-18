@@ -1,0 +1,173 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hybrid Energy Control System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+    color: #38bdf8;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+    position: relative;
+}
+
+.icon {
+    font-size: 50px;
+}
+
+.value {
+    font-size: 35px;
+    color: #22c55e;
+}
+
+.bar {
+    height: 10px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    transition: 0.5s;
+}
+
+.totalBox {
+    margin: 20px;
+    font-size: 30px;
+    color: #facc15;
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #94a3b8;
+}
+
+/* Windmill Animation */
+.wind {
+    display: inline-block;
+    animation: spin 2s linear infinite;
+}
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Solar Glow */
+.solar {
+    text-shadow: 0 0 20px #facc15;
+}
+
+/* Dam wave */
+.wave {
+    animation: wave 2s infinite alternate;
+}
+@keyframes wave {
+    from { transform: translateY(0px); }
+    to { transform: translateY(5px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Hybrid Energy Control System</h1>
+<p>Dam + Solar + Wind Integration</p>
+
+<div class="grid">
+
+<div class="card">
+    <div class="icon wave">🌊</div>
+    <h2>Dam Energy</h2>
+    <div class="value" id="dam">0 kW</div>
+    <div class="bar"><div class="fill" id="damBar"></div></div>
+    <div class="status" id="damStatus"></div>
+</div>
+
+<div class="card">
+    <div class="icon solar">☀</div>
+    <h2>Solar Energy</h2>
+    <div class="value" id="solar">0 kW</div>
+    <div class="bar"><div class="fill" id="solarBar"></div></div>
+    <div class="status" id="solarStatus"></div>
+</div>
+
+<div class="card">
+    <div class="icon wind">🌬</div>
+    <h2>Wind Energy</h2>
+    <div class="value" id="wind">0 kW</div>
+    <div class="bar"><div class="fill" id="windBar"></div></div>
+    <div class="status" id="windStatus"></div>
+</div>
+
+</div>
+
+<div class="totalBox">
+    Total Output: <span id="total">0 kW</span>
+</div>
+
+<script>
+
+function statusText(value, max) {
+    let percent = (value / max) * 100;
+
+    if (percent > 80) return "High Output ⚡";
+    if (percent > 50) return "Moderate Output";
+    return "Low Output";
+}
+
+function update() {
+    let dam = Math.floor(Math.random()*60 + 120);
+    let solar = Math.floor(Math.random()*50 + 50);
+    let wind = Math.floor(Math.random()*40 + 40);
+
+    let total = dam + solar + wind;
+
+    document.getElementById("dam").innerText = dam + " kW";
+    document.getElementById("solar").innerText = solar + " kW";
+    document.getElementById("wind").innerText = wind + " kW";
+
+    document.getElementById("total").innerText = total + " kW";
+
+    document.getElementById("damBar").style.width = (dam/180*100) + "%";
+    document.getElementById("solarBar").style.width = (solar/120*100) + "%";
+    document.getElementById("windBar").style.width = (wind/100*100) + "%";
+
+    document.getElementById("damStatus").innerText = statusText(dam,180);
+    document.getElementById("solarStatus").innerText = statusText(solar,120);
+    document.getElementById("windStatus").innerText = statusText(wind,100);
+}
+
+setInterval(update, 2000);
+update();
+
+</script>
+
+</body>
+</html>
